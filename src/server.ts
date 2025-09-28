@@ -1,10 +1,11 @@
-import { app } from "./app.js";
+import { app } from './app.js'
+import { env } from './env/index.js'
 
-const PORT = 3333
-
-app.listen({
-  host: '0.0.0.0',
-  port: PORT
-}).then(() => {
-  console.log("🚀 HTTP Server is Running")
-})
+app
+  .listen({
+    host: env.HOST,
+    port: env.PORT,
+  })
+  .then(() => {
+    console.log('🚀 HTTP Server is Running')
+  })
